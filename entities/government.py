@@ -96,9 +96,10 @@ class Government(BaseEntity):
             remaining_goods = np.maximum(society.market.Yt_j - society.goods_consumed(), 0)
             self.gov_spending = np.minimum(self.gov_spending, remaining_goods)
         # Keep the transfer path unchanged.
+        # BUI is the amount of money distributed.
         if hasattr(households, 'BUI'):
             self.gov_spending += households.households_n * households.BUI
-        debt_rate = society.bank.policy_source(society).base_interest_rate
+        debt_rate = society.government.get("central_bank", society.main_gov).base_interest_rate
         self.Bt_next = ((1 + debt_rate) * self.Bt + np.sum(
             self.gov_spending * society.market.price) - np.sum(self.tax_array))
 
