@@ -95,7 +95,7 @@ class Government(BaseEntity):
         if society.settle_goods_purchases():
             remaining_goods = np.maximum(society.market.Yt_j - society.goods_consumed(), 0)
             self.gov_spending = np.minimum(self.gov_spending, remaining_goods)
-        # Keep the transfer path unchanged.
+            
         # BUI is the amount of money distributed.
         if hasattr(households, 'BUI'):
             self.gov_spending += households.households_n * households.BUI
