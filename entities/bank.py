@@ -58,7 +58,7 @@ class Bank(BaseEntity):
                 # If no central bank, assign values from the first government agent
                 self.reserve_ratio = self.gov_agent.reserve_ratio
                 self.base_interest_rate = self.gov_agent.base_interest_rate
-
+                
         if society.step_cnt == 0:
             self.current_account -= self.gov_agent.Bt + np.sum(society.market.Kt)
 
